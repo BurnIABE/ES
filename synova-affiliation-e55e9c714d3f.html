@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Affiliation">
 <meta name="theme-color" content="#2a4f96">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -106,11 +105,11 @@ details.todo p{margin:6px 0 0}
 <section data-s="scan">
   <h2>1. Scanner les cartes</h2>
   <div class="scan">
-    <label class="sbtn"><span class="ico">🪪</span><span>Carte d'identité<small>Photographiez le <b>verso</b> (côté avec les lignes &lt;&lt;&lt;)</small></span>
-      <input type="file" accept="image/*" capture="environment" id="fId"></label>
+    <label class="sbtn"><span class="ico">🪪</span><span>Carte d'identité<small>Photo du <b>verso</b> (côté avec les lignes &lt;&lt;&lt;) : appareil photo ou photothèque</small></span>
+      <input type="file" accept="image/*" id="fId"></label>
     <div class="card" id="rIdBox" style="display:none"><div class="bar" id="barId"><i></i></div><div class="res" id="rId"></div></div>
-    <label class="sbtn"><span class="ico">💳</span><span>Carte bancaire<small>Côté où l'IBAN (BE.. ....) est imprimé</small></span>
-      <input type="file" accept="image/*" capture="environment" id="fBank"></label>
+    <label class="sbtn"><span class="ico">💳</span><span>Carte bancaire<small>Côté où l'IBAN (BE..) est imprimé : appareil photo ou photothèque</small></span>
+      <input type="file" accept="image/*" id="fBank"></label>
     <div class="card" id="rBankBox" style="display:none"><div class="bar" id="barBank"><i></i></div><div class="res" id="rBank"></div></div>
   </div>
   <div class="muted" style="margin-top:12px">Facultatif. Carte à plat, bien éclairée, sans reflet. Les photos sont lues sur ce téléphone et ne sont pas conservées.</div>
@@ -189,7 +188,7 @@ const STEPS=[['scan','Scan'],['coord','Coordonnées'],['banque','Banque'],['trav
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let settings=LS.get('synova_settings')||{zone:'',secretariat:'',faitA:'',emp:null};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-function blank(){return {zone:settings.zone||'',secretariat:settings.secretariat||'',nom:'',prenom:'',rue:'',num:'',bte:'',cp:'',commune:'',nn:'',sexe:'',dob:'',nationalite:'BELGE',langue:'FR',etatCivil:'',partenaire:'',iban:'',bic:'',bicAuto:true,tel:'',gsm:'',emailPrive:'',emailTravail:'',statut:'',alloc:false,allocTxt:'',statutAutre:'',employeur:'',interimaire:'',adrEmployeur:'',enService:'',bce:'',commission:'',secteur:'',tempsPlein:'',heures:'',heuresTP:'',zoneAffil:'',inscrire:today(),venant:'',venantAutre:'',depuis:'',jusqua:'',accepte:false,tAutre:false,tNom:'',tPrenom:'',tRue:'',tNum:'',tBte:'',tCp:'',tCommune:'',faitA:settings.faitA||'',dateSig:today(),sig:'',sig2:''}}
+function blank(){return {zone:settings.zone||'',secretariat:settings.secretariat||'',nom:'',prenom:'',rue:'',num:'',bte:'',cp:'',commune:'',nn:'',sexe:'',dob:'',nationalite:'BELGE',natSel:'BE',langue:'FR',etatCivil:'',partenaire:'',iban:'',bic:'',bicAuto:true,tel:'',gsm:'',emailPrive:'',emailTravail:'',statut:'',alloc:false,allocTxt:'',statutAutre:'',employeur:'',interimaire:'',adrEmployeur:'',enService:'',bce:'',commission:'',secteur:'',tempsPlein:'',heures:'',heuresTP:'',zoneAffil:'',inscrire:today(),venant:'',venantAutre:'',depuis:'',jusqua:'',accepte:false,tAutre:false,tNom:'',tPrenom:'',tRue:'',tNum:'',tBte:'',tCp:'',tCommune:'',faitA:settings.faitA||'',dateSig:today(),sig:'',sig2:''}}
 let D=Object.assign(blank(),LS.get('synova_draft')||{});
 let step=0;
 function save(){LS.set('synova_draft',D);updWho();updDots()}
@@ -216,7 +215,7 @@ const dmyTxt=iso=>{if(!iso)return '';const [y,m,d]=iso.split('-');return `${d}/$
 const FIELDS={
  gId:[{k:'nom',l:'Nom',up:1},{k:'prenom',l:'Prénom',up:1},{k:'nn',l:'N° registre national',im:'numeric',ph:'00.00.00-000.00',fmt:nnFmt,chk:'nn'},
       {k:'dob',l:'Date de naissance',t:'date',h:1},{k:'sexe',l:'Sexe',t:'seg',o:[['F','Femme'],['H','Homme']],h:1},
-      {k:'nationalite',l:'Nationalité',up:1,h:1},{k:'langue',l:'Langue',t:'seg',o:[['FR','Français'],['NL','Néerl.']],h:1},
+      {k:'natSel',l:'Nationalité',t:'seg',o:[['BE','Belge'],['X','Autre']],h:1},{k:'langue',l:'Langue',t:'seg',o:[['FR','Français'],['NL','Néerl.']],h:1},{k:'nationalite',l:'Précisez la nationalité',up:1,ph:'ex. FRANÇAISE',show:()=>D.natSel==='X'},
       {k:'etatCivil',l:'État civil',t:'sel',o:['','Célibataire','Marié(e)','Cohabitant(e) légal(e)','Cohabitant(e) de fait','Divorcé(e)','Séparé(e)','Veuf / veuve'],h:1},{k:'partenaire',l:'Nom partenaire',up:1,h:1}],
  gAdr:[{k:'rue',l:'Rue',up:1},{k:'num',l:'N°',h:1,up:1},{k:'bte',l:'Boîte',h:1,up:1},{k:'cp',l:'Code postal',im:'numeric',h:1},{k:'commune',l:'Commune',up:1,h:1}],
  gCon:[{k:'gsm',l:'GSM',t:'tel',h:1,ph:'04xx xx xx xx'},{k:'tel',l:'Tél. fixe',t:'tel',h:1},{k:'emailPrive',l:'E-mail privé',t:'email'},{k:'emailTravail',l:'E-mail travail',t:'email'}],
@@ -258,6 +257,7 @@ function build(){
  }
 }
 function onChange(k){
+ if(k==='natSel'){if(D.natSel==='BE')D.nationalite='BELGE';else if(D.nationalite==='BELGE')D.nationalite='';if(D.natSel==='X')setTimeout(()=>{const i=document.querySelector('.f[data-k="nationalite"] input');i&&i.focus()},50)}
  if(k==='nn'){const i=nnInfo(D.nn);if(i&&i.valid){if(i.dob)D.dob=i.dob;D.sexe=i.sexe;refresh()}}
  if(k==='iban'){const b=bankOf(D.iban);if(D.bicAuto||!D.bic){D.bic=b?b[0]:'';D.bicAuto=true;setVal('bic')}}
  if(k==='bic')D.bicAuto=!D.bic;
@@ -275,7 +275,7 @@ function hints(){
  const ib=ibanClean(D.iban);if(!ib)set('iban');else if(ibanValid(ib)){const b=bankOf(ib);set('iban','ok','✓ IBAN valide'+(b?' · '+b[1]:''))}else set('iban','ko',ib.length<16?`${ib.length}/16 caractères`:'✗ IBAN invalide');
  set('bic',D.bic?'ok':'',D.bic?(D.bicAuto?'Déduit de l\'IBAN':''):'');
 }
-function refresh(){for(const k of Object.keys(ALLF))setVal(k);$('#tAutre').checked=D.tAutre;$('#gTit').style.display=D.tAutre?'':'none';$('#accepte').checked=D.accepte;$('#sig2Card').style.display=D.tAutre?'':'none';sigPrev();hints();updWho();updDots()}
+function refresh(){if(D.nationalite&&D.nationalite!=='BELGE')D.natSel='X';for(const k of Object.keys(ALLF))setVal(k);$('#tAutre').checked=D.tAutre;$('#gTit').style.display=D.tAutre?'':'none';$('#accepte').checked=D.accepte;$('#sig2Card').style.display=D.tAutre?'':'none';sigPrev();hints();updWho();updDots()}
 function updWho(){$('#who').textContent=(D.nom||D.prenom)?`${D.prenom} ${D.nom}`.trim():'Nouveau dossier'}
 $('#tAutre').onchange=e=>{D.tAutre=e.target.checked;if(D.tAutre&&!D.tRue){Object.assign(D,{tRue:D.rue,tNum:D.num,tBte:D.bte,tCp:D.cp,tCommune:D.commune})}refresh();save()};
 $('#accepte').onchange=e=>{D.accepte=e.target.checked;save()};
