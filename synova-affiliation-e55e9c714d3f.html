@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1d4a73">
+<title>Affiliation Synova – fiche de saisie</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#1b2432;--mut:#5c6779;--line:#dbe1e8;--pri:#1d4a73;--pri2:#e9f0f7;--ok:#1b7348;--okb:#e5f3ec;--bad:#b42318;--badb:#fdecea;--r:10px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--pri);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5}
+header h1{font-size:18px;margin:0}
+header p{margin:2px 0 0;font-size:13px;opacity:.8}
+main{max-width:720px;margin:0 auto;padding:12px}
+.tabs{display:flex;gap:6px;margin:4px 0 12px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--line);background:#fff;border-radius:var(--r);font-weight:600}
+.tabs button[aria-selected=true]{background:var(--pri);color:#fff;border-color:var(--pri)}
+fieldset{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px 6px;margin:0 0 12px}
+legend{font-weight:700;color:var(--pri);padding:0 4px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.g3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:0 12px}
+.full{grid-column:1/-1}
+@media(max-width:520px){.g,.g3{grid-template-columns:1fr}}
+label{display:block;font-size:13.5px;color:var(--mut);margin:6px 0 10px}
+label b{color:var(--bad);font-weight:600}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;color:var(--ink);min-height:44px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);outline-offset:0;border-color:var(--pri)}
+input.bad,select.bad{border-color:var(--bad);background:var(--badb)}
+.hint{font-size:12px;color:var(--mut);margin-top:3px;display:block}
+.hint.err{color:var(--bad)}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:14px}
+.chk input{width:22px;min-height:22px;height:22px;margin:2px 0 0;flex:none}
+#sig{width:100%;height:170px;border:1px dashed #9aa6b5;border-radius:8px;background:#fff;touch-action:none;display:block;margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.btn{padding:11px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;min-height:44px;cursor:pointer}
+.btn.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn.bad{color:var(--bad)}
+.btn.sm{padding:6px 10px;min-height:36px;font-size:14px}
+.note{background:var(--pri2);border-radius:var(--r);padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+.rec{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-bottom:8px}
+.rec h3{margin:0;font-size:15px}
+.rec .m{font-size:13px;color:var(--mut)}
+.empty{color:var(--mut);text-align:center;padding:24px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1b2432;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20;max-width:90vw}
+#toast.on{opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>Affiliation Synova – fiche de saisie</h1>
+  <p>Outil interne des délégués. Les données restent sur cet appareil.</p>
+</header>
+<main>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tForm" aria-selected="true">Nouvelle fiche</button>
+    <button role="tab" id="tList" aria-selected="false">Fiches enregistrées (<span id="nb">0</span>)</button>
+  </div>
+
+  <section id="vForm">
+    <div class="note">Rien n'est envoyé sur Internet. Chaque fiche est enregistrée dans ce navigateur, sur ce téléphone. Tu peux la télécharger en <b>JSON</b> (sauvegarde) ou en <b>PDF</b>.</div>
+    <form id="f" novalidate autocomplete="off">
+      <input type="hidden" name="id">
+      <fieldset>
+        <legend>Identité</legend>
+        <div class="g">
+          <label>Nom <b>*</b><input name="nom" required autocapitalize="characters"></label>
+          <label>Prénom <b>*</b><input name="prenom" required autocapitalize="words"></label>
+          <label>Date de naissance <b>*</b><input name="naissance" type="date" required></label>
+          <label>Lieu de naissance<input name="lieuNaissance"></label>
+          <label>N° de registre national (NISS)<input name="niss" inputmode="numeric" placeholder="00.00.00-000.00"><span class="hint" data-for="niss">11 chiffres, au dos de la carte d'identité</span></label>
+          <label>Genre<select name="genre"><option value=""></option><option>Femme</option><option>Homme</option><option>X / autre</option></select></label>
+          <label>Nationalité<input name="nationalite" value="Belge"></label>
+          <label>Langue de contact<select name="langue"><option>Français</option><option>Néerlandais</option><option>Allemand</option></select></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Coordonnées</legend>
+        <div class="g3">
+          <label>Rue <b>*</b><input name="rue" required></label>
+          <label>N° <b>*</b><input name="numero" required></label>
+          <label>Boîte<input name="boite"></label>
+        </div>
+        <div class="g">
+          <label>Code postal <b>*</b><input name="cp" required inputmode="numeric" maxlength="6"></label>
+          <label>Localité <b>*</b><input name="localite" required></label>
+          <label>Pays<input name="pays" value="Belgique"></label>
+          <label>GSM / téléphone<input name="tel" type="tel" inputmode="tel"></label>
+          <label class="full">E-mail<input name="email" type="email" inputmode="email" autocapitalize="none"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Situation professionnelle</legend>
+        <div class="g">
+          <label>Statut <b>*</b><select name="statut" required><option value=""></option><option>Ouvrier</option><option>Employé</option><option>Cadre</option><option>Demandeur d'emploi</option><option>Étudiant / jobiste</option><option>Pensionné</option><option>Autre</option></select></label>
+          <label>Régime de travail<select name="regime"><option value=""></option><option>Temps plein</option><option>Temps partiel</option><option>Intérim</option><option>Sans objet</option></select></label>
+          <label class="full">Employeur<input name="employeur"></label>
+          <label>Siège d'exploitation (localité)<input name="siege"></label>
+          <label>Commission paritaire (n°)<input name="cpNum" inputmode="decimal" placeholder="ex. 200"></label>
+          <label>Date d'entrée en service<input name="dateEntree" type="date"></label>
+          <label>Fonction<input name="fonction"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Cotisation</legend>
+        <div class="g">
+          <label>Mode de paiement<select name="paiement"><option value=""></option><option>Domiciliation</option><option>Virement</option><option>À définir</option></select></label>
+          <label>Date de début d'affiliation<input name="debut" type="date"></label>
+          <label class="full">IBAN<input name="iban" autocapitalize="characters" placeholder="BE00 0000 0000 0000"><span class="hint" data-for="iban">Obligatoire pour une domiciliation</span></label>
+          <label class="full">Titulaire du compte<input name="titulaire"></label>
+          <label class="full">Ancien syndicat (en cas de transfert)<input name="ancienSyndicat"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Consentement et signature</legend>
+        <label class="chk"><input type="checkbox" name="rgpd" required><span>L'affilié accepte que ces données soient utilisées pour son affiliation, conformément au RGPD. <b>*</b></span></label>
+        <label class="chk"><input type="checkbox" name="infos"><span>L'affilié accepte de recevoir des informations syndicales par e-mail ou SMS.</span></label>
+        <div class="g">
+          <label>Fait à<input name="faitA"></label>
+          <label>Le<input name="dateSignature" type="date"></label>
+          <label class="full">Délégué ayant fait la saisie<input name="delegue"></label>
+          <label class="full">Remarques<textarea name="remarques" rows="2"></textarea></label>
+        </div>
+        <label>Signature de l'affilié (au doigt)</label>
+        <canvas id="sig"></canvas>
+        <div class="btns"><button type="button" class="btn sm" id="sigClear">Effacer la signature</button></div>
+      </fieldset>
+
+      <div class="btns">
+        <button type="submit" class="btn pri">Enregistrer</button>
+        <button type="button" class="btn" id="bJson">Télécharger JSON</button>
+        <button type="button" class="btn" id="bPdf">Télécharger PDF</button>
+        <button type="button" class="btn bad" id="bNew">Vider le formulaire</button>
+      </div>
+      <p class="hint">* champs obligatoires</p>
+    </form>
+  </section>
+
+  <section id="vList" hidden>
+    <div class="note">Fais régulièrement une sauvegarde : si tu vides les données du navigateur, les fiches sont perdues. Le fichier « toutes les fiches » peut être réimporté plus tard.</div>
+    <div class="btns">
+      <button class="btn ok" id="bAll">Sauvegarder toutes les fiches (JSON)</button>
+      <label class="btn" style="margin:0;color:var(--ink);display:inline-flex;align-items:center">Importer un JSON<input type="file" id="imp" accept="application/json,.json" hidden></label>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+(()=>{
+const KEY='synova-affiliations-v1';
+const $=s=>document.querySelector(s);
+const f=$('#f');
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}};
+const save=a=>{localStorage.setItem(KEY,JSON.stringify(a));$('#nb').textContent=a.length};
+$('#nb').textContent=load().length;
+
+/* Onglets */
+const show=w=>{$('#vForm').hidden=w!=='form';$('#vList').hidden=w!=='list';$('#tForm').setAttribute('aria-selected',w==='form');$('#tList').setAttribute('aria-selected',w==='list');if(w==='list')renderList();scrollTo(0,0)};
+$('#tForm').onclick=()=>show('form');$('#tList').onclick=()=>show('list');
+
+/* Signature */
+const cv=$('#sig'),cx=cv.getContext('2d');let drawing=false,signed=false;
+function sizeCanvas(keep){const d=keep&&signed?cv.toDataURL():null;const r=cv.getBoundingClientRect(),k=window.devicePixelRatio||1;if(!r.width)return;cv.width=r.width*k;cv.height=r.height*k;cx.setTransform(k,0,0,k,0,0);cx.lineWidth=2.2;cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#10243a';if(d)drawImg(d)}
+function drawImg(src){const i=new Image();i.onload=()=>{const r=cv.getBoundingClientRect();cx.drawImage(i,0,0,r.width,r.height)};i.src=src}
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{drawing=true;signed=true;cv.setPointerCapture(e.pointerId);const[x,y]=pos(e);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+.1,y+.1);cx.stroke()});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const[x,y]=pos(e);cx.lineTo(x,y);cx.stroke()});
+['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,()=>drawing=false));
+$('#sigClear').onclick=()=>{signed=false;sizeCanvas(false)};
+addEventListener('resize',()=>sizeCanvas(true));
+sizeCanvas(false);
+function sigData(){if(!signed)return '';const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,0);return c.toDataURL('image/jpeg',.85)}
+
+/* Contrôles */
+const digits=s=>(s||'').replace(/\D/g,'');
+function nissOk(v){const d=digits(v);if(d.length!==11)return false;const b=d.slice(0,9),c=+d.slice(9);return 97-(+b%97)===c||97-(Number('2'+b)%97)===c}
+function ibanOk(v){const s=(v||'').replace(/\s/g,'').toUpperCase();if(!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(s))return false;const r=(s.slice(4)+s.slice(0,4)).replace(/[A-Z]/g,ch=>ch.charCodeAt(0)-55);let m=0;for(const ch of r)m=(m*10+ +ch)%97;return m===1}
+const fmtNiss=v=>{const d=digits(v);return d.length===11?`${d.slice(0,2)}.${d.slice(2,4)}.${d.slice(4,6)}-${d.slice(6,9)}.${d.slice(9)}`:v};
+const fmtIban=v=>(v||'').replace(/\s/g,'').toUpperCase().replace(/(.{4})/g,'$1 ').trim();
+f.niss.addEventListener('blur',()=>{f.niss.value=fmtNiss(f.niss.value)});
+f.iban.addEventListener('blur',()=>{f.iban.value=fmtIban(f.iban.value)});
+
+function hint(name,msg,def){const h=f.querySelector(`.hint[data-for=${name}]`);if(h){h.textContent=msg||def;h.classList.toggle('err',!!msg)}}
+function validate(){
+  let first=null;const bad=(el,m)=>{el.classList.add('bad');if(m)hint(el.name,m);first=first||el};
+  f.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));
+  hint('niss','', "11 chiffres, au dos de la carte d'identité");hint('iban','','Obligatoire pour une domiciliation');
+  f.querySelectorAll('[required]').forEach(el=>{if(el.type==='checkbox'?!el.checked:!el.value.trim())bad(el)});
+  if(f.niss.value.trim()&&!nissOk(f.niss.value))bad(f.niss,'Numéro national invalide (clé de contrôle)');
+  if(f.paiement.value==='Domiciliation'&&!f.iban.value.trim())bad(f.iban,'IBAN obligatoire pour une domiciliation');
+  else if(f.iban.value.trim()&&!ibanOk(f.iban.value))bad(f.iban,'IBAN invalide');
+  if(f.email.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim()))bad(f.email);
+  if(first){first.scrollIntoView({behavior:'smooth',block:'center'});toast('Vérifie les champs en rouge');return false}
+  return true;
+}
+
+/* Lecture / écriture du formulaire */
+function read(){const o={};for(const el of f.elements){if(!el.name)continue;o[el.name]=el.type==='checkbox'?el.checked:el.value.trim()}o.signature=sigData();return o}
+function fill(o){f.reset();for(const el of f.elements){if(!el.name||!(el.name in o))continue;if(el.type==='checkbox')el.checked=!!o[el.name];else el.value=o[el.name]??''}signed=false;sizeCanvas(false);if(o.signature){signed=true;drawImg(o.signature)}}
+function newForm(){f.reset();f.id.value='';f.dateSignature.value=new Date().toISOString().slice(0,10);f.delegue.value=localStorage.getItem(KEY+'-delegue')||'';signed=false;sizeCanvas(false);f.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'))}
+newForm();
+
+f.addEventListener('submit',e=>{e.preventDefault();if(!validate())return;const o=read(),a=load(),now=new Date().toISOString();
+  if(!o.id){o.id=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));o.creeLe=now}else{const p=a.find(r=>r.id===o.id);o.creeLe=p?.creeLe||now}
+  o.modifieLe=now;const i=a.findIndex(r=>r.id===o.id);i<0?a.push(o):a[i]=o;
+  try{save(a)}catch(err){toast('Mémoire pleine : sauvegarde en JSON puis supprime des fiches');return}
+  if(o.delegue)localStorage.setItem(KEY+'-delegue',o.delegue);
+  f.id.value=o.id;toast('Fiche enregistrée sur ce téléphone')});
+$('#bNew').onclick=()=>{if(confirm('Vider le formulaire ? Les fiches déjà enregistrées ne sont pas touchées.'))newForm()};
+
+/* Téléchargement */
+function download(name,blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+const slug=o=>((o.nom||'fiche')+'_'+(o.prenom||'')).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w-]+/g,'_').replace(/_+$/,'');
+const stamp=()=>new Date().toISOString().slice(0,10);
+const jsonOf=d=>new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
+$('#bJson').onclick=()=>{if(!validate())return;const o=read();download(`affiliation_${slug(o)}_${stamp()}.json`,jsonOf({format:KEY,exporteLe:new Date().toISOString(),fiches:[o]}))};
+$('#bPdf').onclick=()=>{if(!validate())return;const o=read();download(`affiliation_${slug(o)}.pdf`,pdfOf(o))};
+$('#bAll').onclick=()=>{const a=load();if(!a.length)return toast('Aucune fiche à sauvegarder');download(`affiliations_sauvegarde_${stamp()}.json`,jsonOf({format:KEY,exporteLe:new Date().toISOString(),fiches:a}))};
+$('#imp').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
+  try{const d=JSON.parse(await file.text());const list=Array.isArray(d)?d:d.fiches;if(!Array.isArray(list))throw 0;
+    const a=load();let n=0;for(const r of list){if(!r||typeof r!=='object')continue;r.id=r.id||Date.now().toString(36)+Math.random().toString(36).slice(2);const i=a.findIndex(x=>x.id===r.id);i<0?a.push(r):a[i]=r;n++}
+    save(a);renderList();toast(n+' fiche(s) importée(s)')}catch(err){toast('Fichier JSON non reconnu')}};
+
+/* Liste */
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function renderList(){const a=load().slice().sort((x,y)=>(y.modifieLe||'').localeCompare(x.modifieLe||''));const L=$('#list');
+  if(!a.length){L.innerHTML='<p class="empty">Aucune fiche enregistrée sur ce téléphone.</p>';return}
+  L.innerHTML=a.map(r=>`<div class="rec" data-id="${esc(r.id)}"><h3>${esc(r.nom)} ${esc(r.prenom)}</h3><div class="m">${esc(r.statut)}${r.employeur?' · '+esc(r.employeur):''} · ${esc((r.modifieLe||'').slice(0,10))}</div><div class="btns"><button class="btn sm" data-a="edit">Ouvrir</button><button class="btn sm" data-a="json">JSON</button><button class="btn sm" data-a="pdf">PDF</button><button class="btn sm bad" data-a="del">Supprimer</button></div></div>`).join('')}
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const id=b.closest('.rec').dataset.id,a=load(),r=a.find(x=>x.id===id);if(!r)return;
+  switch(b.dataset.a){
+    case 'edit':show('form');fill(r);break;
+    case 'json':download(`affiliation_${slug(r)}_${stamp()}.json`,jsonOf({format:KEY,exporteLe:new Date().toISOString(),fiches:[r]}));break;
+    case 'pdf':download(`affiliation_${slug(r)}.pdf`,pdfOf(r));break;
+    case 'del':if(confirm(`Supprimer la fiche de ${r.nom} ${r.prenom} de ce téléphone ?`)){save(a.filter(x=>x.id!==id));renderList();toast('Fiche supprimée')}}
+});
+
+/* ---------- Générateur PDF local (sans bibliothèque externe) ---------- */
+const W1252={'€':128,'‚':130,'„':132,'…':133,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159};
+function enc(s){let o='';for(const ch of String(s??'')){const c=ch.charCodeAt(0);let b=W1252[ch]??(c<256?c:63);if(b===10||b===13)b=32;const x=String.fromCharCode(b);o+=(x==='('||x===')'||x==='\\')?'\\'+x:x}return o}
+function wrap(t,size,maxW){const cw=size*0.52,max=Math.max(8,Math.floor(maxW/cw)),out=[];for(const para of String(t??'').split(/\n/)){let line='';for(const w of para.split(/\s+/)){if(!w)continue;if((line+' '+w).trim().length>max){if(line)out.push(line);line=w;while(line.length>max){out.push(line.slice(0,max));line=line.slice(max)}}else line=(line+' '+w).trim()}out.push(line)}return out}
+const frDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v.split('-').reverse().join('/'):(v||'');
+function pdfOf(o){
+  const PW=595,PH=842,M=48,pages=[];let ops=[],y=0;
+  const newPage=()=>{ops=[];pages.push(ops);y=PH-M};
+  const need=h=>{if(y-h<M)newPage()};
+  const txt=(x,yy,s,size,bold,col)=>ops.push(`BT /${bold?'F2':'F1'} ${size} Tf ${col||'0.106 0.141 0.196'} rg ${x} ${yy} Td (${enc(s)}) Tj ET`);
+  const rect=(x,yy,w,h,col)=>ops.push(`${col} rg ${x} ${yy} ${w} ${h} re f`);
+  const line=(x1,y1,x2,y2)=>ops.push(`0.86 0.88 0.91 RG 0.6 w ${x1} ${y1} m ${x2} ${y2} l S`);
+  newPage();
+  rect(0,PH-70,PW,70,'0.114 0.290 0.451');
+  txt(M,PH-40,"Fiche d'affiliation – Synova",18,true,'1 1 1');
+  txt(M,PH-58,'Document généré le '+new Date().toLocaleDateString('fr-BE')+' sur l\'appareil du délégué',9,false,'0.85 0.9 0.95');
+  y=PH-96;
+  const section=t=>{need(40);y-=8;txt(M,y,t.toUpperCase(),10.5,true,'0.114 0.290 0.451');y-=6;line(M,y,PW-M,y);y-=14};
+  const row=(k,v)=>{const ls=wrap(v||'—',10,PW-M*2-170);need(ls.length*12+3);txt(M,y,k,9.5,false,'0.36 0.40 0.47');ls.forEach((l,i)=>txt(M+170,y-i*12,l,10,false));y-=ls.length*12+3};
+  section('Identité');
+  row('Nom',o.nom);row('Prénom',o.prenom);row('Date de naissance',frDate(o.naissance));row('Lieu de naissance',o.lieuNaissance);
+  row('N° registre national',fmtNiss(o.niss||''));row('Genre',o.genre);row('Nationalité',o.nationalite);row('Langue de contact',o.langue);
+  section('Coordonnées');
+  row('Adresse',[o.rue,o.numero].filter(Boolean).join(' ')+(o.boite?' bte '+o.boite:''));row('Code postal / localité',[o.cp,o.localite].filter(Boolean).join(' '));
+  row('Pays',o.pays);row('Téléphone',o.tel);row('E-mail',o.email);
+  section('Situation professionnelle');
+  row('Statut',o.statut);row('Régime',o.regime);row('Employeur',o.employeur);row("Siège d'exploitation",o.siege);
+  row('Commission paritaire',o.cpNum);row("Date d'entrée",frDate(o.dateEntree));row('Fonction',o.fonction);
+  section('Cotisation');
+  row('Mode de paiement',o.paiement);row("Début d'affiliation",frDate(o.debut));row('IBAN',fmtIban(o.iban));row('Titulaire du compte',o.titulaire);row('Ancien syndicat',o.ancienSyndicat);
+  section('Consentement');
+  row('Traitement des données (RGPD)',o.rgpd?'Accepté':'Non accepté');row('Informations syndicales',o.infos?'Accepté':'Non');
+  row('Fait à / le',[o.faitA,frDate(o.dateSignature)].filter(Boolean).join(', le '));row('Délégué',o.delegue);if(o.remarques)row('Remarques',o.remarques);
+  let img=null;
+  if(o.signature&&o.signature.startsWith('data:image/jpeg')){
+    const bin=atob(o.signature.split(',')[1]);const dims=jpegSize(bin);
+    if(dims){const w=180,h=Math.min(85,w*dims[1]/dims[0]);need(h+30);txt(M,y,"Signature de l'affilié",9.5,false,'0.36 0.40 0.47');y-=h+6;ops.push(`q ${w} 0 0 ${h.toFixed(2)} ${M+170} ${y.toFixed(2)} cm /Im1 Do Q`);ops.push(`0.6 0.65 0.71 RG 0.6 w ${M+170} ${y.toFixed(2)} ${w} ${h.toFixed(2)} re S`);y-=10;img={bin,w:dims[0],h:dims[1]}}
+  }
+  pages.forEach((p,i)=>{p.push(`BT /F1 8 Tf 0.36 0.40 0.47 rg ${M} 28 Td (${enc('Document confidentiel – données personnelles. Page '+(i+1)+'/'+pages.length)}) Tj ET`)});
+  /* Assemblage */
+  const objs=[];const add=s=>{objs.push(s);return objs.length};
+  const cat=add(''),pg=add(''),f1=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'),f2=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const im=img?add(`<< /Type /XObject /Subtype /Image /Width ${img.w} /Height ${img.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.bin.length} >>\nstream\n${img.bin}\nendstream`):0;
+  const kids=[];
+  pages.forEach(p=>{const c=p.join('\n');const cs=add(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`);kids.push(add(`<< /Type /Page /Parent ${pg} 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >>${im?` /XObject << /Im1 ${im} 0 R >>`:''} >> /Contents ${cs} 0 R >>`))});
+  objs[cat-1]=`<< /Type /Catalog /Pages ${pg} 0 R >>`;
+  objs[pg-1]=`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`;
+  const info=add(`<< /Title (${enc("Fiche d'affiliation - "+(o.nom||'')+' '+(o.prenom||''))}) /Producer (Fiche locale) >>`);
+  let out='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const off=[];
+  objs.forEach((s,i)=>{off.push(out.length);out+=`${i+1} 0 obj\n${s}\nendobj\n`});
+  const x=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('');
+  out+=`trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R /Info ${info} 0 R >>\nstartxref\n${x}\n%%EOF`;
+  const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;
+  return new Blob([u],{type:'application/pdf'});
+}
+function jpegSize(b){let i=2;while(i<b.length){if(b.charCodeAt(i)!==0xFF)return null;const m=b.charCodeAt(i+1),len=(b.charCodeAt(i+2)<<8)+b.charCodeAt(i+3);if(m>=0xC0&&m<=0xC3)return[(b.charCodeAt(i+7)<<8)+b.charCodeAt(i+8),(b.charCodeAt(i+5)<<8)+b.charCodeAt(i+6)];i+=2+len}return null}
+})();
+</script>
+</body>
+</html>
