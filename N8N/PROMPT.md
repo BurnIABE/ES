@@ -13,8 +13,7 @@ Contexte :
                      t3.micro (ou t2.micro), une IP fixe (Elastic IP) et affiche l'URL finale.
   - deploy-aws.sh  : même chose en Bash.
 - Région : eu-west-3 (Paris).
-- Nom de domaine : [n8n.MONDOMAINE.com, ou "aucun" pour utiliser sslip.io gratuitement]
-- Email Let's Encrypt : [MON EMAIL, ou vide]
+- Nom de domaine : aucun (utiliser https://n8n.<ip>.sslip.io, gratuit)
 
 Étapes à faire, dans l'ordre, en vérifiant chaque résultat :
 1. Vérifie que git et AWS CLI v2 sont installés (`git --version`, `aws --version`).
@@ -24,10 +23,8 @@ Contexte :
    (ne me demande JAMAIS mes clés dans le chat).
 3. Clone ou mets à jour le dépôt, puis va sur la branche claude/confident-lamport-z378yr.
 4. Dans le dossier N8N, lance :
-   - sans domaine : `powershell -ExecutionPolicy Bypass -File .\deploy-aws.ps1`
-   - avec domaine : `powershell -ExecutionPolicy Bypass -File .\deploy-aws.ps1 -Domain <domaine> -Email <email>`
+   `powershell -ExecutionPolicy Bypass -File .\deploy-aws.ps1`
 5. Récupère l'IP et l'URL affichées.
-   - Avec domaine : dis-moi exactement quel enregistrement DNS A créer (nom → IP).
 6. Attends environ 3 minutes, puis vérifie que l'URL HTTPS répond (`curl -I https://...`).
    Réessaie quelques fois si le certificat n'est pas encore prêt.
 7. Donne-moi en 3 lignes maximum : l'URL, l'IP et ce qu'il me reste à faire
