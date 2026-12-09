@@ -1,5 +1,7 @@
 # n8n
 
 - **Local** : `docker compose up -d` → http://localhost:5678
-- **AWS (Free Tier)** : `aws configure` puis `./deploy-aws.sh` → URL affichée.
-- **Ou à la main** : EC2 → Lancer une instance → Amazon Linux 2023, `t3.micro` (Free Tier), ouvrir le port 5678, coller `user-data.sh` dans « Données utilisateur ».
+- **AWS + HTTPS** : `aws configure` puis
+  - avec ton domaine : `DOMAIN=n8n.mondomaine.com EMAIL=moi@mail.com ./deploy-aws.sh`, puis enregistrement DNS **A** → IP affichée
+  - sans domaine : `./deploy-aws.sh` → `https://n8n.<ip>.sslip.io` (gratuit)
+- HTTPS automatique (Let's Encrypt) via Caddy.
