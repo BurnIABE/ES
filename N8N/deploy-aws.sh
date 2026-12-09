@@ -5,10 +5,12 @@ set -e
 REGION=${REGION:-eu-west-3}
 TYPE=${TYPE:-t3.micro}
 cd "$(dirname "$0")"
+EX=$(aws ec2 describe-instances --region $REGION --filters Name=tag:Name,Values=n8n Name=instance-state-name,Values=pending,running --query 'Reservations[].Instances[].PublicIpAddress' --output text)
+[ -n "$EX" ] && { echo "Instance n8n déjà en place : $EX"; exit 0; }
 AMI=$(aws ssm get-parameter --region $REGION --name /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64 --query Parameter.Value --output text)
 SG=$(aws ec2 create-security-group --region $REGION --group-name n8n-sg --description n8n --query GroupId --output text 2>/dev/null || \
      aws ec2 describe-security-groups --region $REGION --group-names n8n-sg --query 'SecurityGroups[0].GroupId' --output text)
-for P in 22 80 443; do
+for P in 80 443; do
   aws ec2 authorize-security-group-ingress --region $REGION --group-id $SG --protocol tcp --port $P --cidr 0.0.0.0/0 2>/dev/null || true
 done
 aws ec2 revoke-security-group-ingress --region $REGION --group-id $SG --protocol tcp --port 5678 --cidr 0.0.0.0/0 2>/dev/null || true
@@ -23,7 +25,6 @@ aws ec2 associate-address --region $REGION --instance-id $ID --allocation-id $AL
 IP=$(aws ec2 describe-addresses --region $REGION --allocation-ids $ALLOC --query 'Addresses[0].PublicIp' --output text)
 if [ -n "$DOMAIN" ]; then
   echo "1) Crée un enregistrement DNS A : $DOMAIN → $IP"
-  echo "2) Puis redémarre Caddy : ssh ec2-user@$IP 'cd /opt/n8n && sudo docker compose restart caddy'"
   echo "→ https://$DOMAIN"
 else
   echo "n8n prêt dans ~3 min : https://n8n.${IP//./-}.sslip.io"
