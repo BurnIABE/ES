@@ -64,6 +64,7 @@ const INDEX = 4.53;       // en %, avec un point
 const OFFICIEL = true;
 // =========================================================
 const PLAFOND = 4000, BLOQUE = 2;
+const MAX_CP226 = 5960.82; // fin de classe 8 : la CP 226 n'indexe pas au-delà
 
 const $ = i => document.getElementById(i);
 const eur = n => n.toFixed(2).replace(/\.00$/,'').replace('.',',').replace(/\B(?=(\d{3})+(?!\d))(?<!,\d*)/g,'.') + ' €';
@@ -74,8 +75,9 @@ function lire(v){
 function calc(){
   const s = lire($('s').value), t = +$('t').value, r = $('r');
   if (s < 1000){ r.innerHTML = ''; return; }
-  const plein = s * INDEX / 100;
-  const perte = Math.round(Math.max(0, s - PLAFOND * t) * Math.min(BLOQUE, INDEX)) / 100;
+  const base = Math.min(s, MAX_CP226 * t);
+  const plein = Math.round(base * INDEX) / 100;
+  const perte = Math.round(Math.max(0, base - PLAFOND * t) * Math.min(BLOQUE, INDEX)) / 100;
   const lignes = perte
     ? `<div class="l"><span>Index normal</span><b>+ ${eur(plein)}</b></div>
        <div class="l"><span>Index que je reçois</span><b>+ ${eur(plein - perte)}</b></div>`
@@ -84,7 +86,8 @@ function calc(){
   r.innerHTML = (perte
     ? `<p>Je perds</p><p class="big">${eur(perte)}</p><p class="yr">brut par mois, soit <b>${eur(perte*12)}</b> sur 12 mois</p>`
     : `<p class="big">Je ne perds rien</p><p class="yr">Mon index est complet en janvier.</p>`)
-    + lignes + `<div class="l"><span>Mon nouveau salaire brut</span><b>${eur(s + plein - perte)}</b></div>`;
+    + lignes + `<div class="l"><span>Mon nouveau salaire brut</span><b>${eur(s + plein - perte)}</b></div>`
+    + (s > base ? `<p class="hint">En CP 226, l'index ne porte que sur les premiers ${eur(base)} du salaire, sauf accord plus favorable dans l'entreprise.</p>` : '');
 }
 $('n').textContent = `Index utilisé : ${String(INDEX).replace('.',',')} % (CP 226)` + (OFFICIEL ? '.' : ', à confirmer.');
 $('s').oninput = $('t').onchange = calc;
