@@ -3,41 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Calcul index</title>
+<title>Mon index au 1er janvier 2027</title>
+<meta name="description" content="CP 226 : je tape mon salaire brut et je vois ce que l'index me rapporte.">
+<meta property="og:title" content="Mon index au 1er janvier 2027">
+<meta property="og:description" content="CP 226 : je tape mon salaire brut et je vois ce que l'index me rapporte.">
 <style>
-:root{--bg:#fff;--card:#fff;--tx:#1d2130;--mut:#5b6075;--ln:#cdd0e0;--ac:#0000ff;--bad:#9900ff}
-@media(prefers-color-scheme:dark){:root{--bg:#12131c;--card:#1c1e2b;--tx:#f0f1f7;--mut:#a9adc2;--ln:#3b3f55;--ac:#8c9bff;--bad:#cf8cff}}
+:root{color-scheme:light dark;--bg:#fff;--card:#fff;--tx:#1d2130;--mut:#5b6075;--ln:#cdd0e0;--ac:#0000ff;--acs:#eef0ff;--bad:#8a00e6;--bads:#f7edff}
+@media(prefers-color-scheme:dark){:root{--bg:#12131c;--card:#1c1e2b;--tx:#f0f1f7;--mut:#a9adc2;--ln:#3b3f55;--ac:#9aa7ff;--acs:#1d2140;--bad:#d39bff;--bads:#2a1c3a}}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--tx);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:28px 20px 40px}
+body{background:var(--bg);color:var(--tx);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:26px 20px 40px}
 main{max-width:430px;margin:auto}
-h1{color:var(--ac);font-size:28px;line-height:1.15}
-.sub{color:var(--mut);margin:6px 0 26px}
+h1{color:var(--ac);font-size:27px;line-height:1.15;text-wrap:balance}
+.sub{color:var(--mut);margin:6px 0 24px}
 label{display:block;font-weight:600;margin-bottom:8px}
 .f{display:flex;align-items:center;background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:0 18px}
-.f:focus-within{border-color:var(--ac)}
-input{flex:1;min-width:0;border:0;outline:0;background:none;color:inherit;font-family:inherit;font-size:32px;font-weight:700;line-height:1.1;padding:18px 0}
+.f:focus-within,select:focus{border-color:var(--ac);outline:0}
+input{flex:1;min-width:0;border:0;outline:0;background:none;color:inherit;font-family:inherit;font-size:32px;font-weight:700;line-height:1.1;padding:16px 0}
 .f span{font-size:24px;color:var(--mut)}
 .hint{color:var(--mut);font-size:15px;margin-top:8px}
-select{width:100%;font:inherit;color:inherit;background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:13px 14px}
+select{width:100%;font:inherit;color:inherit;background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:12px 14px}
 .w{margin-top:18px}
-#r{margin-top:26px}
-.big{font-size:52px;font-weight:800;line-height:1.05;color:var(--bad);font-variant-numeric:tabular-nums}
-.ok .big{color:var(--ac);font-size:34px}
-.yr{font-size:19px;margin:6px 0 18px}
-.l{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--ln);font-variant-numeric:tabular-nums}
-.l b{white-space:nowrap}
-.why{margin-top:28px;padding-top:18px;border-top:1px solid var(--ln);color:var(--mut);font-size:15px}
+#r{margin-top:24px}
+.box{border-radius:16px;padding:18px}
+.gain{background:var(--acs)}
+.perte{background:var(--bads);margin-top:10px}
+.big{font-size:clamp(38px,12vw,50px);font-weight:800;line-height:1.1;color:var(--ac);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mid{font-size:28px;font-weight:800;line-height:1.2;color:var(--bad);font-variant-numeric:tabular-nums}
+.l{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 2px;font-variant-numeric:tabular-nums}
+.l b{white-space:nowrap;font-size:20px}
+details{border-top:1px solid var(--ln);padding:14px 2px 0;font-size:16px}
+summary{cursor:pointer;color:var(--ac);font-weight:600}
+.c{display:flex;justify-content:space-between;gap:12px;padding-top:10px;font-variant-numeric:tabular-nums}
+.c b{white-space:nowrap}
+.why{margin-top:26px;padding-top:18px;border-top:1px solid var(--ln);color:var(--mut);font-size:15px}
 .why p+p{margin-top:10px}
 </style>
 </head>
 <body>
 <main>
-<h1>Calcul index</h1>
-<p class="sub">Combien je perds au 1er janvier 2027 ?</p>
+<h1>Mon index au 1er janvier 2027</h1>
+<p class="sub" id="n"></p>
 
 <label for="s">Mon salaire brut par mois</label>
-<div class="f"><input id="s" inputmode="decimal" autocomplete="off" placeholder="0"><span>€</span></div>
-<p class="hint">Salaire de base, sans les primes.</p>
+<div class="f"><input id="s" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="h"><span>€</span></div>
+<p class="hint" id="h">Salaire de base, sans les primes.</p>
 
 <div class="w">
 <label for="t">Mon temps de travail</label>
@@ -51,23 +60,28 @@ select{width:100%;font:inherit;color:inherit;background:var(--card);border:2px s
 </div>
 
 <div id="r" aria-live="polite"></div>
+<noscript><p class="w">Active JavaScript pour utiliser le calcul.</p></noscript>
 
 <div class="why">
-<p>Au-dessus de 4.000 € brut (en équivalent temps plein), les 2 premiers % d'index sont bloqués. Un deuxième blocage est prévu en 2028.</p>
-<p id="n"></p>
+<p>Au-dessus de 4.000 € brut (en équivalent temps plein), les 2 premiers % d'index sont bloqués par le gouvernement. Un deuxième blocage est prévu en 2028.</p>
 <p>Montants bruts, à titre indicatif. Le salaire indiqué n'est ni envoyé ni enregistré.</p>
 </div>
 </main>
 <script>
-// ====== À MODIFIER QUAND L'INDEX OFFICIEL EST CONNU ======
-const INDEX = 4.53;       // en %, avec un point
-const OFFICIEL = true;
-// =========================================================
-const PLAFOND = 4000, BLOQUE = 2;
-const MAX_CP226 = 5960.82; // fin de classe 8 : la CP 226 n'indexe pas au-delà
+// ====== RÉGLAGES ======
+const INDEX = 4.53;          // index CP 226 en %
+const PLAFOND = 4000;        // plafond légal, temps plein
+const BLOQUE = 2;            // % bloqués au-dessus du plafond
+const MAX_CP226 = 5960.82;   // fin de classe 8 : la CP 226 n'indexe pas au-delà
+// ======================
 
 const $ = i => document.getElementById(i);
-const eur = n => n.toFixed(2).replace(/\.00$/,'').replace('.',',').replace(/\B(?=(\d{3})+(?!\d))(?<!,\d*)/g,'.') + ' €';
+function eur(n){
+  let [e, d] = n.toFixed(2).split('.');
+  e = e.replace(/\B(?=(\d{3})+$)/g, '.');
+  return e + (d === '00' ? '' : ',' + d) + '\u00a0€';
+}
+const pc = n => String(+n.toFixed(2)).replace('.', ',') + '\u00a0%';
 function lire(v){
   v = v.replace(/[^\d.,]/g,'').replace(/[.,](?=\d{3}(?:\D|$))/g,'');
   return parseFloat(v.replace(',','.')) || 0;
@@ -75,21 +89,32 @@ function lire(v){
 function calc(){
   const s = lire($('s').value), t = +$('t').value, r = $('r');
   if (s < 1000){ r.innerHTML = ''; return; }
-  const base = Math.min(s, MAX_CP226 * t);
+  const seuil = PLAFOND * t;
+  const base  = Math.min(s, MAX_CP226 * t);
   const plein = Math.round(base * INDEX) / 100;
-  const perte = Math.round(Math.max(0, base - PLAFOND * t) * Math.min(BLOQUE, INDEX)) / 100;
-  const lignes = perte
-    ? `<div class="l"><span>Index normal</span><b>+ ${eur(plein)}</b></div>
-       <div class="l"><span>Index que je reçois</span><b>+ ${eur(plein - perte)}</b></div>`
-    : `<div class="l"><span>Index que je reçois</span><b>+ ${eur(plein)}</b></div>`;
-  r.className = perte ? '' : 'ok';
-  r.innerHTML = (perte
-    ? `<p>Je perds</p><p class="big">${eur(perte)}</p><p class="yr">brut par mois, soit <b>${eur(perte*12)}</b> sur 12 mois</p>`
-    : `<p class="big">Je ne perds rien</p><p class="yr">Mon index est complet en janvier.</p>`)
-    + lignes + `<div class="l"><span>Mon nouveau salaire brut</span><b>${eur(s + plein - perte)}</b></div>`
-    + (s > base ? `<p class="hint">En CP 226, l'index ne porte que sur les premiers ${eur(base)} du salaire, sauf accord plus favorable dans l'entreprise.</p>` : '');
+  const perte = Math.round(Math.max(0, base - seuil) * Math.min(BLOQUE, INDEX)) / 100;
+  const gain  = plein - perte;
+  const part1 = Math.round(seuil * Math.min(BLOQUE, INDEX)) / 100;
+
+  const detail = perte
+    ? `<div class="c"><span>${pc(BLOQUE)} sur ${eur(seuil)}</span><b>${eur(part1)}</b></div>
+       <div class="c"><span>${pc(INDEX - BLOQUE)} sur ${eur(base)}</span><b>${eur(gain - part1)}</b></div>
+       <div class="c"><span>Ce que je reçois</span><b>${eur(gain)}</b></div>
+       <div class="c"><span>Sans le blocage (${pc(INDEX)})</span><b>${eur(plein)}</b></div>`
+    : `<div class="c"><span>${pc(INDEX)} sur ${eur(base)}</span><b>${eur(gain)}</b></div>`;
+
+  const ouvert = r.querySelector('details')?.open ? ' open' : '';
+  r.innerHTML =
+    `<div class="box gain"><p>Je gagne</p><p class="big" id="gain">+ ${eur(gain)}</p><p>brut par mois</p></div>`
+    + (perte
+      ? `<div class="box perte"><p>Mais le blocage me fait perdre</p><p class="mid" id="perte">${eur(perte)} par mois</p><p>soit <b>${eur(perte * 12)}</b> brut sur 12 mois</p></div>`
+      : `<p class="hint">Je reçois l'index complet : je ne perds rien en janvier.</p>`)
+    + `<div class="l"><span>Mon nouveau brut</span><b id="nouveau">${eur(s + gain)}</b></div>`
+    + (s > base ? `<p class="hint" style="margin:0 2px 16px">En CP 226, l'index ne porte que sur les premiers ${eur(base)} du salaire, sauf accord plus favorable dans l'entreprise.</p>` : '')
+    + `<details${ouvert}><summary>Voir le calcul</summary>${detail}`
+    + `</details>`;
 }
-$('n').textContent = `Index utilisé : ${String(INDEX).replace('.',',')} % (CP 226)` + (OFFICIEL ? '.' : ', à confirmer.');
+$('n').textContent = `Index : + ${pc(INDEX)} (employés, CP 226)`;
 $('s').oninput = $('t').onchange = calc;
 </script>
 </body>
