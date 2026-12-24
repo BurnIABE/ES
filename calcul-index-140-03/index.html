@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon index au 1er janvier 2027</title>
+<meta name="description" content="CP 140.03 (transport et logistique, ouvriers) : je choisis ma fonction et je vois ce que l'index me rapporte.">
+<meta property="og:title" content="Mon index au 1er janvier 2027">
+<meta property="og:description" content="CP 140.03 (transport et logistique, ouvriers) : je choisis ma fonction et je vois ce que l'index me rapporte.">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--card:#fff;--tx:#1d2130;--mut:#5b6075;--ln:#cdd0e0;--ac:#0000ff;--acs:#eef0ff;--bad:#8a00e6;--bads:#f7edff}
+@media(prefers-color-scheme:dark){:root{--bg:#12131c;--card:#1c1e2b;--tx:#f0f1f7;--mut:#a9adc2;--ln:#3b3f55;--ac:#9aa7ff;--acs:#1d2140;--bad:#d39bff;--bads:#2a1c3a}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:26px 20px 40px}
+main{max-width:430px;margin:auto}
+h1{color:var(--ac);font-size:27px;line-height:1.15;text-wrap:balance}
+.sub{color:var(--mut);margin:6px 0 24px}
+label{display:block;font-weight:600;margin-bottom:8px}
+.f{display:flex;align-items:center;background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:0 18px}
+.f:focus-within,select:focus{border-color:var(--ac);outline:0}
+input{flex:1;min-width:0;border:0;outline:0;background:none;color:inherit;font-family:inherit;font-size:32px;font-weight:700;line-height:1.1;padding:16px 0}
+.f span{font-size:24px;color:var(--mut)}
+.hint{color:var(--mut);font-size:15px;margin-top:8px}
+select{width:100%;font:inherit;color:inherit;background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:12px 14px}
+.w{margin-top:18px}
+.opt{font-weight:400;color:var(--mut)}
+.warn{border-left:4px solid var(--bad);padding:2px 0 2px 12px;margin:0 2px 16px;font-size:15px}
+#r{margin-top:24px}
+.box{border-radius:16px;padding:18px}
+.gain{background:var(--acs)}
+.perte{background:var(--bads);margin-top:10px}
+.big{font-size:clamp(38px,12vw,50px);font-weight:800;line-height:1.1;color:var(--ac);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mid{font-size:28px;font-weight:800;line-height:1.2;color:var(--bad);font-variant-numeric:tabular-nums}
+.l{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 2px;font-variant-numeric:tabular-nums}
+.l b{white-space:nowrap;font-size:20px}
+details{border-top:1px solid var(--ln);padding:14px 2px 0;font-size:16px}
+summary{cursor:pointer;color:var(--ac);font-weight:600}
+.c{display:flex;justify-content:space-between;gap:12px;padding-top:10px;font-variant-numeric:tabular-nums}
+.c b{white-space:nowrap}
+.why{margin-top:26px;padding-top:18px;border-top:1px solid var(--ln);color:var(--mut);font-size:15px}
+.why p+p{margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>Mon index au 1er janvier 2027</h1>
+<p class="sub">Index : + 4,16 % (ouvriers transport et logistique, CP 140.03)</p>
+
+<label for="f">Ma fonction</label>
+<select id="f"><option value="">Choisir…</option></select>
+
+<div class="w">
+<label for="h">Mon horaire à temps plein</label>
+<select id="h">
+<option value="38">38 h par semaine</option>
+<option value="39">39 h avec 6 jours de repos payés</option>
+</select>
+</div>
+
+<div class="w">
+<label for="a">Mon ancienneté dans l'entreprise</label>
+<select id="a"></select>
+</div>
+
+<div class="w">
+<label for="s">Mon salaire brut par heure <span class="opt">(facultatif)</span></label>
+<div class="f"><input id="s" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="hs"><span>€/h</span></div>
+<p class="hint" id="hs">Avec l'ancienneté, sans les primes. Si c'est vide, je calcule avec le minimum du secteur.</p>
+</div>
+
+<div id="r" aria-live="polite"></div>
+<noscript><p class="w">Active JavaScript pour utiliser le calcul.</p></noscript>
+
+<div class="why">
+<p>Dans ce secteur, l'index augmente le salaire minimum de chaque fonction. Celui qui gagne plus que le minimum reçoit la même hausse en euros, pas le même pourcentage.</p>
+<p>Barèmes particuliers non repris : déménagement, mailhousing, étudiants.</p>
+<p>Montants bruts, à titre indicatif. Ce qui est encodé n'est ni envoyé ni enregistré.</p>
+</div>
+</main>
+<script>
+// ====== BARÈMES OFFICIELS CP 140.03, en euros par heure ======
+// [fonction, 2026 en 38 h, 2027 en 38 h, 2026 en 39 h, 2027 en 39 h]
+const BAREME = {
+"Magasin et logistique": [
+["Classe 1 : magasinier type 1",15.6465,16.2975,15.2435,15.8775],
+["Classe 2 : magasinier type 2, 3 ou 5, nettoyage, homme à tout faire",16.3745,17.0555,15.9530,16.6165],
+["Classe 3 : magasinier type 4, 6 ou 7",16.8015,17.5005,16.3735,17.0545],
+["Classe 4 : magasinier type 8, supervision type 1",17.2310,17.9480,16.7895,17.4880],
+["Classe 5 : contrôleur qualité, supervision type 2",17.6625,18.3970,17.2095,17.9255],
+["Classe 6 : supervision type 3",18.0260,18.7760,17.5635,18.2940],
+["Classe 8 : supervision type 4",18.3915,19.1565,17.9200,18.6655]],
+"Chauffeurs": [
+["Chauffeur niveau 1",14.9255,15.5465,14.5425,15.1480],
+["Chauffeur niveau 2",15.4490,16.0915,15.0530,15.6790],
+["Chauffeur niveau 3",15.6285,16.2785,15.2275,15.8610],
+["Chauffeur niveau 4",15.8075,16.4650,15.4020,16.0430]],
+"Garage": [
+["Manœuvre service",16.2360,16.9115,15.9460,16.6095],
+["Manœuvre service, 10 ans d'ancienneté",16.9745,17.6805,16.5545,17.2430],
+["Manœuvre service, 20 ans d'ancienneté",17.8285,18.5700,17.3790,18.1020],
+["Manœuvre",16.9745,17.6805,16.5545,17.2430],
+["Manœuvre, 10 ans d'ancienneté",17.8285,18.5700,17.3790,18.1020],
+["Manœuvre, 20 ans d'ancienneté",18.6680,19.4445,18.2060,18.9635],
+["Ouvrier spécialisé (niveau B)",18.6680,19.4445,18.2060,18.9635],
+["Ouvrier qualifié (niveau C)",20.7120,21.5735,20.1905,21.0305],
+["Ouvrier qualifié (niveau D)",21.7245,22.6280,21.1900,22.0715],
+["Hors catégorie",23.2605,24.2280,22.6815,23.6250]]};
+// [ancienneté, supplément 2026, supplément 2027]
+const ANC = [["Moins de 1 an",0,0],["1 an ou plus",.0695,.0725],["3 ans ou plus",.1415,.1475],["5 ans ou plus",.2135,.2225],
+["8 ans ou plus",.2855,.2975],["10 ans ou plus",.3575,.3725],["15 ans ou plus",.4295,.4475],["20 ans ou plus",.5015,.5225]];
+const PLAFOND = 4000;   // plafond légal d'indexation, brut par mois à temps plein
+// =============================================================
+
+const $ = i => document.getElementById(i);
+const L = [];
+for (const g in BAREME){
+  const o = document.createElement('optgroup'); o.label = g;
+  BAREME[g].forEach(b => { o.append(new Option(b[0], L.length)); L.push([g, ...b]); });
+  $('f').append(o);
+}
+ANC.forEach((a, i) => $('a').append(new Option(a[0], i)));
+
+function eur(n, d = 2){
+  let [e, c] = n.toFixed(d).split('.');
+  return e.replace(/\B(?=(\d{3})+$)/g, '.') + ',' + c + '\u00a0€';
+}
+const h4 = n => eur(n, 4);
+const lire = v => parseFloat(v.replace(/[^\d.,]/g,'').replace(',','.')) || 0;
+
+function calc(){
+  const r = $('r');
+  if ($('f').value === ''){ r.innerHTML = ''; return; }
+  const [g, , a38, b38, a39, b39] = L[$('f').value];
+  const h = +$('h').value, m0 = h === 38 ? a38 : a39, m1 = h === 38 ? b38 : b39;
+  // Garage : un seul supplément, après 1 an
+  const [, s0, s1] = ANC[g === 'Garage' ? Math.min(1, $('a').value) : $('a').value];
+  const mois = h * 13 / 3;
+  const min = m0 + s0, saisi = lire($('s').value);
+  const valide = saisi >= 5 && saisi < 100;
+  const actuel = valide ? saisi : min;
+  const hausse = (m1 - m0) + (s1 - s0);
+
+  let note = '';
+  if (valide && saisi < min - .005)
+    note = `<p class="warn">C'est moins que le minimum du secteur pour cette fonction (${h4(min)} par heure en 2026). À vérifier : fonction, horaire, ancienneté ou fiche de paie.</p>`;
+  else if (saisi && !valide)
+    note = `<p class="warn">Il faut encoder un salaire par heure, pas par mois.</p>`;
+  if (actuel * mois > PLAFOND)
+    note += `<p class="warn">Ce salaire dépasse 4.000 € brut par mois à temps plein. Une partie de l'index peut être bloquée par le gouvernement : la hausse réelle peut être plus basse.</p>`;
+
+  const ouvert = r.querySelector('details')?.open ? ' open' : '';
+  r.innerHTML =
+    `<div class="box gain"><p>Je gagne</p><p class="big" id="gm">+ ${eur(hausse * mois)}</p><p>brut par mois à temps plein</p><p>soit <b id="gh">+ ${h4(hausse)}</b> par heure</p></div>`
+    + `<div class="l"><span>${valide ? 'Mon nouveau salaire' : 'Nouveau minimum'}</span><b id="nv">${h4(actuel + hausse)}/h</b></div>`
+    + note
+    + `<details${ouvert}><summary>Voir le calcul</summary>
+       <div class="c"><span>Minimum de ma fonction en 2026</span><b>${h4(m0)}</b></div>
+       <div class="c"><span>Minimum de ma fonction en 2027</span><b>${h4(m1)}</b></div>
+       <div class="c"><span>Hausse par heure</span><b>+ ${h4(m1 - m0)}</b></div>`
+    + (s1 ? `<div class="c"><span>Hausse du supplément d'ancienneté</span><b>+ ${h4(s1 - s0)}</b></div>` : '')
+    + `<div class="c"><span>Heures par mois (${h} × 13 ÷ 3)</span><b>${mois.toFixed(2).replace('.', ',')}</b></div></details>`;
+}
+['f','h','a'].forEach(i => $(i).onchange = calc);
+$('s').oninput = calc;
+</script>
+</body>
+</html>
