@@ -3,41 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#ffffff">
 <title>Mon index au 1er janvier 2027</title>
 <meta name="description" content="Je choisis ma commission paritaire et je calcule ce que l'index me rapporte.">
 <meta property="og:title" content="Mon index au 1er janvier 2027">
 <meta property="og:description" content="Je choisis ma commission paritaire et je calcule ce que l'index me rapporte.">
 <style>
-:root{color-scheme:light dark;--bg:#fff;--card:#fff;--tx:#1d2130;--mut:#5b6075;--ln:#cdd0e0;--ac:#0000ff;--acs:#eef0ff;--bad:#8a00e6;--bads:#f7edff}
-@media(prefers-color-scheme:dark){:root{--bg:#12131c;--card:#1c1e2b;--tx:#f0f1f7;--mut:#a9adc2;--ln:#3b3f55;--ac:#9aa7ff;--acs:#1d2140;--bad:#d39bff;--bads:#2a1c3a}}
+:root{color-scheme:only light;--tx:#3f4247;--mut:#6c7077;--ln:#e6e7e9}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--tx);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:26px 20px 40px}
-main{max-width:430px;margin:auto}
-h1{color:var(--ac);font-size:27px;line-height:1.15;text-wrap:balance}
-.sub{color:var(--mut);margin:6px 0 24px}
-.k{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--acs);color:inherit;text-decoration:none;border:2px solid transparent;border-radius:16px;padding:16px 18px;margin-bottom:12px}
-.k:hover,.k:focus-visible{border-color:var(--ac);outline:0}
-.k:active{opacity:.75}
-.k b,.k strong,.k small{display:block}
-.k b{color:var(--ac);font-size:23px;line-height:1.2}
-.k strong{margin-top:3px}
-.k small{color:var(--mut);font-size:15px;line-height:1.35}
-.k em{font-style:normal;font-weight:800;font-size:21px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.why{margin-top:26px;padding-top:18px;border-top:1px solid var(--ln);color:var(--mut);font-size:15px}
-.why p+p{margin-top:10px}
+html,body{background:#fff}
+body{color:var(--tx);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:40px 24px 48px}
+main{max-width:400px;margin:auto}
+h1{font-size:26px;font-weight:600;line-height:1.2;text-align:center;text-wrap:balance}
+.sub{color:var(--mut);text-align:center;margin-top:8px}
+section{margin-top:44px}
+svg.v{display:block;width:84px;height:84px;margin:0 auto 8px;fill:none;stroke:var(--tx);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h2{font-size:19px;font-weight:600;text-align:center;margin-bottom:12px}
+a{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;padding:16px 4px;border-top:1px solid var(--ln)}
+a:last-child{border-bottom:1px solid var(--ln)}
+a:hover,a:active{background:#fafafa}
+a:focus-visible{outline:2px solid var(--mut);outline-offset:2px;border-radius:6px}
+a span{flex:1}
+a b{display:block;font-weight:600;font-size:18px}
+a small{display:block;color:var(--mut);font-size:15px;line-height:1.35}
+a em{font-style:normal;font-weight:600;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+a svg{width:9px;height:16px;flex:none;fill:none;stroke:#9a9da3;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+footer{color:var(--mut);font-size:15px;text-align:center;margin-top:40px;text-wrap:balance}
+footer p+p{margin-top:8px}
 </style>
 </head>
 <body>
 <main>
 <h1>Mon index au 1er janvier 2027</h1>
-<p class="sub">Je choisis ma commission paritaire (CP).</p>
-<a class="k" href="../calcul-index/"><span><b>CP 226</b><strong>Employés</strong><small>Transport, logistique et commerce international</small></span><em>+ 4,53 %</em></a>
-<a class="k" href="../calcul-index-200/"><span><b>CP 200</b><strong>Employés</strong><small>Commission auxiliaire, tous secteurs</small></span><em>+ 4,35 %</em></a>
-<a class="k" href="../calcul-index-140-03/"><span><b>CP 140.03</b><strong>Ouvriers</strong><small>Transport routier et logistique</small></span><em>+ 4,16 %</em></a>
-<div class="why">
-<p>Je ne connais pas ma CP ? Le numéro est en général sur ma fiche de paie ou dans mon contrat.</p>
+<p class="sub">Je choisis ma commission paritaire.</p>
+
+<section>
+<svg class="v" viewBox="0 0 64 64" aria-hidden="true">
+<path d="M20 25v5c0 8 5 14 12 14s12-6 12-14v-5"/>
+<path d="M20 27c-2-10 3-17 12-17 8 0 14 6 12 17-1-4-3-6-6-7-5 2-11 2-14 0-2 2-3 4-4 7z"/>
+<path d="M27.500 29v1M36.500 29v1M28.500 36.500c2 2 5 2 7 0"/>
+<path d="M27 42.500V47l5 4 5-4v-4.500"/>
+<path d="M27 47c-8 1.500-14 4-15 11M37 47c8 1.500 14 4 15 11"/>
+<path d="M32 51l-2 2.500 2 5 2-5z"/>
+</svg>
+<h2>Employés</h2>
+<a href="../calcul-index/"><span><b>CP 226</b><small>Transport, logistique et commerce international</small></span><em>+ 4,53 %</em><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M1.500 1.500 7.500 8l-6 6.500"/></svg></a>
+<a href="../calcul-index-200/"><span><b>CP 200</b><small>Commission auxiliaire, divers secteurs</small></span><em>+ 4,35 %</em><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M1.500 1.500 7.500 8l-6 6.500"/></svg></a>
+</section>
+
+<section>
+<svg class="v" viewBox="0 0 64 64" aria-hidden="true">
+<path d="M20 25v5c0 8 5 14 12 14s12-6 12-14v-5"/>
+<path d="M19 22c0-8 5-13.500 13-13.500S45 14 45 22"/>
+<path d="M15 22h34c1.500 0 1.500 3.500 0 3.500H15c-1.500 0-1.500-3.500 0-3.500z"/>
+<path d="M28.500 9v7M35.500 9v7"/>
+<path d="M27.500 30.500v1M36.500 30.500v1M28.500 37c2 2 5 2 7 0"/>
+<path d="M27 42.500V46c0 3 10 3 10 0v-3.500"/>
+<path d="M27 46.500C19 48 13 50.500 12 58M37 46.500c8 1.500 14 4 15 11.500"/>
+<path d="M22 48.500V58M42 48.500V58M22 54h20"/>
+</svg>
+<h2>Ouvriers</h2>
+<a href="../calcul-index-140-03/"><span><b>CP 140.03</b><small>Transport routier et logistique</small></span><em>+ 4,16 %</em><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M1.500 1.500 7.500 8l-6 6.500"/></svg></a>
+</section>
+
+<footer>
+<p>Ma commission paritaire figure en général sur ma fiche de paie ou dans mon contrat.</p>
 <p>Montants bruts, à titre indicatif.</p>
-</div>
+</footer>
 </main>
 </body>
 </html>
